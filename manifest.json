@@ -1,0 +1,19 @@
+{
+    "manifest_version": 3,
+    "name": "Ultrawide YouTube Zoom",
+    "version": "1.0",
+    "description": "Click the extension icon to toggle zoom-to-fill on YouTube.",
+    "permissions": [
+        "activeTab",
+        "scripting"
+    ],
+    "host_permissions": [
+        "*://*.youtube.com/*"
+    ],
+    "action": {
+        "default_title": "Toggle Zoom"
+    },
+    "background": {
+        "service_worker": "background.js"
+    }
+}
