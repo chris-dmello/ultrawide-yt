@@ -8,16 +8,27 @@ chrome.action.onClicked.addListener((tab) => {
     }
 });
 
-// This function gets injected into the YouTube page
 function toggleVideoZoom() {
-    const video = document.querySelector('video');
-    if (video) {
-        // 'cover' zooms the video to fill the screen, cropping the overflow
-        // 'contain' is the default behavior (showing black bars)
-        if (video.style.objectFit === 'cover') {
-            video.style.objectFit = 'contain';
-        } else {
-            video.style.objectFit = 'cover';
-        }
+    let style = document.getElementById('youtube-ultrawide-zoom-style');
+    if (style) {
+        style.remove();
+    } else {
+        style = document.createElement('style');
+        style.id = 'youtube-ultrawide-zoom-style';
+        style.textContent = `
+            .html5-video-container {
+                width: 100% !important;
+                height: 100% !important;
+            }
+            video.html5-main-video {
+                object-fit: cover !important;
+                width: 100% !important;
+                height: 100% !important;
+                left: 0 !important;
+                top: 0 !important;
+                transform: none !important;
+            }
+        `;
+        document.head.appendChild(style);
     }
 }
